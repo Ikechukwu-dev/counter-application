@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Counter App</h1>
+    <p id="counter">0</p>
+    <div class="buttons">
+      <button id="decrease">-</button>
+      <button id="reset">Reset</button>
+      <button id="increase">+</button>
+      <button id="square">^2</button>
+      <button id="cube">^3</button>
+      <button id="double">x2</button>
+    </div>
+  </div>
+
+  <script>
+    let counter = 0;
+
+const counterDisplay = document.getElementById("counter");
+const increaseBtn = document.getElementById("increase");
+const decreaseBtn = document.getElementById("decrease");
+const resetBtn = document.getElementById("reset");
+const squareBtn = document.getElementById("square");
+const cubeBtn = document.getElementById("cube");
+const doubleBtn = document.getElementById("double");
+
+function updateDisplay() {
+  counterDisplay.textContent = counter;
+}
+
+increaseBtn.addEventListener("click", () => {
+  counter++;
+  updateDisplay();
+});
+
+decreaseBtn.addEventListener("click", () => {
+  counter--;
+  updateDisplay();
+});
+
+resetBtn.addEventListener("click", () => {
+  counter = 0;
+  updateDisplay();
+});
+
+squareBtn.addEventListener("click", () => {
+  counter = counter ** 2;
+  updateDisplay();
+});
+
+cubeBtn.addEventListener("click", () => {
+  counter = counter ** 3;
+  updateDisplay();
+});
+
+doubleBtn.addEventListener("click", () => {
+  counter = counter * 2;
+  updateDisplay();
+});
+
+  </script>
+</body>
+</html>
